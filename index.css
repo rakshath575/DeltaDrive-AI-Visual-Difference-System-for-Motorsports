@@ -1,0 +1,493 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply scrollbar-thin scrollbar-thumb-red-600 scrollbar-track-gray-900;
+  }
+
+  body {
+    @apply bg-black text-white antialiased;
+    font-family: 'Rajdhani', 'Orbitron', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap');
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-thumb-red-600 {
+    scrollbar-color: rgb(220 38 38) rgb(17 24 39);
+  }
+
+  .scrollbar-track-gray-900 {
+    scrollbar-color: rgb(220 38 38) rgb(17 24 39);
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5), 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+    to {
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.8), 0 0 30px rgba(239, 68, 68, 0.5);
+    }
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #ef4444, #22d3ee, #ef4444);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .holographic {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(34, 211, 238, 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .haas-gradient {
+    background: linear-gradient(135deg, #DC143C 0%, #1a1a1a 50%, #C0C0C0 100%);
+  }
+
+  .carbon-fiber {
+    background-image:
+      linear-gradient(45deg, rgba(20, 20, 20, 0.9) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(20, 20, 20, 0.9) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(20, 20, 20, 0.9) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(20, 20, 20, 0.9) 75%);
+    background-size: 4px 4px;
+    background-position: 0 0, 0 2px, 2px -2px, -2px 0px;
+    background-color: #0a0a0a;
+  }
+
+  .metal-shine {
+    background: linear-gradient(135deg,
+      rgba(192, 192, 192, 0.1) 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(192, 192, 192, 0.1) 100%);
+    animation: shine 3s ease-in-out infinite;
+  }
+
+  @keyframes shine {
+    0%, 100% {
+      background-position: -200% center;
+    }
+    50% {
+      background-position: 200% center;
+    }
+  }
+
+  .haas-glow {
+    box-shadow:
+      0 0 20px rgba(220, 20, 60, 0.4),
+      0 0 40px rgba(220, 20, 60, 0.2),
+      inset 0 0 20px rgba(220, 20, 60, 0.1);
+    animation: haas-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes haas-pulse {
+    0%, 100% {
+      box-shadow:
+        0 0 20px rgba(220, 20, 60, 0.4),
+        0 0 40px rgba(220, 20, 60, 0.2),
+        inset 0 0 20px rgba(220, 20, 60, 0.1);
+    }
+    50% {
+      box-shadow:
+        0 0 30px rgba(220, 20, 60, 0.6),
+        0 0 60px rgba(220, 20, 60, 0.3),
+        inset 0 0 30px rgba(220, 20, 60, 0.15);
+    }
+  }
+
+  .slide-in {
+    animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes fadeInUp {
+    from {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .scale-in {
+    animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes scaleIn {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(17, 24, 39, 0.5);
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #DC143C, #C0C0C0);
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #EF4444, #E5E5E5);
+  }
+
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  @keyframes track-pulse {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+
+  .animate-track-pulse {
+    animation: track-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes speed-lines {
+    0% {
+      transform: translateX(0) scaleX(0);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(-100%) scaleX(1);
+      opacity: 0;
+    }
+  }
+
+  .speed-lines {
+    animation: speed-lines 0.5s linear infinite;
+  }
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .perspective-container {
+    perspective: 2000px;
+    perspective-origin: center center;
+  }
+
+  .car-3d-container {
+    width: 600px;
+    height: 300px;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .car-body {
+    width: 600px;
+    height: 200px;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .car-nose {
+    position: absolute;
+    width: 80px;
+    height: 60px;
+    background: linear-gradient(135deg, #DC143C 0%, #8B0000 100%);
+    left: 0;
+    top: 70px;
+    transform: translateZ(30px);
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    box-shadow: 0 5px 20px rgba(220, 20, 60, 0.5);
+  }
+
+  .car-front-wing {
+    position: absolute;
+    width: 120px;
+    height: 40px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+    left: -20px;
+    top: 80px;
+    transform: translateZ(20px);
+    border: 2px solid #DC143C;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(220, 20, 60, 0.3);
+  }
+
+  .car-monocoque {
+    position: absolute;
+    width: 200px;
+    height: 80px;
+    background: linear-gradient(135deg, #DC143C 0%, #1a1a1a 50%, #0a0a0a 100%);
+    left: 80px;
+    top: 60px;
+    transform: translateZ(40px);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .car-sidepod-left {
+    position: absolute;
+    width: 180px;
+    height: 50px;
+    background: linear-gradient(135deg, #C0C0C0 0%, #1a1a1a 50%, #DC143C 100%);
+    left: 120px;
+    top: 40px;
+    transform: translateZ(25px) translateY(-5px);
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(192, 192, 192, 0.3);
+  }
+
+  .car-sidepod-right {
+    position: absolute;
+    width: 180px;
+    height: 50px;
+    background: linear-gradient(135deg, #C0C0C0 0%, #1a1a1a 50%, #DC143C 100%);
+    left: 120px;
+    top: 110px;
+    transform: translateZ(25px) translateY(5px);
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(192, 192, 192, 0.3);
+  }
+
+  .car-engine-cover {
+    position: absolute;
+    width: 220px;
+    height: 90px;
+    background: linear-gradient(135deg, #DC143C 0%, #1a1a1a 100%);
+    left: 280px;
+    top: 55px;
+    transform: translateZ(35px);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(220, 20, 60, 0.4);
+  }
+
+  .car-rear-wing {
+    position: absolute;
+    width: 140px;
+    height: 60px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #DC143C 50%, #0a0a0a 100%);
+    left: 500px;
+    top: 70px;
+    transform: translateZ(50px);
+    border-radius: 8px;
+    border: 3px solid #DC143C;
+    box-shadow: 0 8px 25px rgba(220, 20, 60, 0.5);
+  }
+
+  .halo {
+    position: absolute;
+    width: 100px;
+    height: 80px;
+    border: 4px solid #C0C0C0;
+    border-radius: 50% 50% 0 0;
+    left: 140px;
+    top: 30px;
+    transform: translateZ(45px);
+    box-shadow: 0 5px 20px rgba(192, 192, 192, 0.5);
+  }
+
+  .wheel {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #1a1a1a 0%, #0a0a0a 100%);
+    border-radius: 50%;
+    border: 4px solid #C0C0C0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+  }
+
+  .wheel-fl {
+    left: 40px;
+    top: 40px;
+    transform: translateZ(15px) translateX(-10px);
+  }
+
+  .wheel-fr {
+    left: 40px;
+    top: 120px;
+    transform: translateZ(15px) translateX(-10px);
+  }
+
+  .wheel-rl {
+    left: 420px;
+    top: 40px;
+    transform: translateZ(15px) translateX(10px);
+  }
+
+  .wheel-rr {
+    left: 420px;
+    top: 120px;
+    transform: translateZ(15px) translateX(10px);
+  }
+
+  .car-number-left {
+    position: absolute;
+    left: 180px;
+    top: 45px;
+    transform: translateZ(50px) translateY(-10px);
+    font-size: 36px;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 0 0 10px rgba(220, 20, 60, 0.8), 0 0 20px rgba(220, 20, 60, 0.6);
+  }
+
+  .car-number-right {
+    position: absolute;
+    left: 180px;
+    top: 125px;
+    transform: translateZ(50px) translateY(10px);
+    font-size: 36px;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 0 0 10px rgba(220, 20, 60, 0.8), 0 0 20px rgba(220, 20, 60, 0.6);
+  }
+
+  .haas-logo-left {
+    position: absolute;
+    left: 320px;
+    top: 55px;
+    transform: translateZ(45px) translateY(-5px);
+    font-size: 20px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(220, 20, 60, 0.8);
+  }
+
+  .haas-logo-right {
+    position: absolute;
+    left: 320px;
+    top: 125px;
+    transform: translateZ(45px) translateY(5px);
+    font-size: 20px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(220, 20, 60, 0.8);
+  }
+
+  .moneygram-logo {
+    position: absolute;
+    left: 130px;
+    top: 90px;
+    transform: translateZ(48px);
+    font-size: 16px;
+    font-weight: 900;
+    color: #C0C0C0;
+    letter-spacing: 1px;
+    text-shadow: 0 0 6px rgba(192, 192, 192, 0.6);
+  }
+
+  .car-shadow {
+    position: absolute;
+    width: 600px;
+    height: 200px;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
+    left: 0;
+    top: 220px;
+    transform: translateZ(-10px) rotateX(90deg);
+    opacity: 0.7;
+  }
+
+  .animate-dash {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: dash 2s linear forwards;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(17 24 39);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(220 38 38);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(239 68 68);
+}
